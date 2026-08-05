@@ -1,12 +1,36 @@
+export const SHOPPING_PERSONALITIES = [
+  { id: 'budget_saver', name: '💰 Budget Saver', desc: 'Maximizes value per currency unit, prioritizes deals & cashback' },
+  { id: 'tech_enthusiast', name: '⚡ Tech Enthusiast', desc: 'Wants latest specs, cutting-edge features & trends' },
+  { id: 'premium_buyer', name: '👑 Premium Buyer', desc: 'Prioritizes uncompromised quality, brand prestige & craftsmanship' },
+  { id: 'sustainability', name: '🌱 Sustainability Focused', desc: 'Values eco-friendly, repairable & ethical products' },
+  { id: 'student', name: '🎓 Student', desc: 'Needs best value, portability & academic longevity' },
+  { id: 'business', name: '🏢 Business User', desc: 'Prioritizes enterprise security, reliability & ROI' },
+  { id: 'creative', name: '🎥 Creative Professional', desc: 'Requires peak color accuracy, render speeds & storage' },
+  { id: 'gamer', name: '🎮 Gamer', desc: 'Demands high FPS, cooling, low latency & display refresh' },
+  { id: 'minimalist', name: '🧘 Minimalist', desc: 'Prefers clean simplicity and essential feature set' },
+  { id: 'impulse', name: '⚡ Impulse Buyer', desc: 'Needs thoughtful decision assistance and anti-buyer-remorse checks' }
+];
+
 export const USER_PERSONAS = [
   { id: 'all', name: 'General Buyer', icon: 'User' },
-  { id: 'students', name: '🎓 Student', desc: 'Portability, battery, budget & note-taking' },
-  { id: 'developers', name: '💻 Software / AI Engineer', desc: 'High RAM, CPU cores & multi-display' },
-  { id: 'creators', name: '🎨 Creator / Video Editor', desc: 'Color accuracy, GPU rendering & fast storage' },
-  { id: 'gamers', name: '🎮 Gamer', desc: 'High refresh rates, GPU power & low latency' },
-  { id: 'travelers', name: '✈️ Traveler / Remote Worker', desc: 'Lightweight, ANC & durability' },
+  { id: 'student', name: '🎓 Student', desc: 'Portability, battery, budget & note-taking' },
+  { id: 'developer', name: '💻 Software / AI Engineer', desc: 'High RAM, CPU cores & multi-display' },
+  { id: 'creative', name: '🎨 Creator / Video Editor', desc: 'Color accuracy, GPU rendering & fast storage' },
+  { id: 'gamer', name: '🎮 Gamer', desc: 'High refresh rates, GPU power & low latency' },
+  { id: 'traveler', name: '✈️ Traveler / Remote Worker', desc: 'Lightweight, ANC & durability' },
   { id: 'business', name: '💼 Business & Office', desc: 'Security, battery, ergonomics & reliability' },
   { id: 'fitness', name: '🏋️ Fitness Enthusiast', desc: 'Heart rate, GPS accuracy & water resistance' }
+];
+
+export const SPECIALIZED_MODES = [
+  { id: 'standard', name: '🌐 Standard Mode', icon: 'Sparkles', color: '#6366f1' },
+  { id: 'student', name: '🎓 Student Mode', icon: 'GraduationCap', color: '#3b82f6' },
+  { id: 'gamer', name: '🎮 Gamer Mode', icon: 'Gamepad2', color: '#ec4899' },
+  { id: 'developer', name: '💻 Developer Mode', icon: 'Code', color: '#10b981' },
+  { id: 'creator', name: '🎥 Creator Mode', icon: 'Video', color: '#f59e0b' },
+  { id: 'business', name: '🏢 Business Mode', icon: 'Briefcase', color: '#8b5cf6' },
+  { id: 'sustainability', name: '🌱 Sustainability Mode', icon: 'Leaf', color: '#22c55e' },
+  { id: 'gift', name: '🎁 Gift Mode', icon: 'Gift', color: '#eab308' }
 ];
 
 export const PRODUCT_CATEGORIES = [
@@ -14,10 +38,10 @@ export const PRODUCT_CATEGORIES = [
   { id: 'laptops', name: 'Laptops & PCs', icon: 'Laptop' },
   { id: 'smartphones', name: 'Smartphones', icon: 'Smartphone' },
   { id: 'headphones', name: 'Headphones & Audio', icon: 'Headphones' },
-  { id: 'smartwatches', name: 'Smartwatches & Fitness', icon: 'Watch' },
-  { id: 'gaming', name: 'Gaming Consoles', icon: 'Gamepad2' },
+  { id: 'smartwatches', name: 'Smartwatches & Wearables', icon: 'Watch' },
+  { id: 'gaming', name: 'Gaming Consoles & Hardware', icon: 'Gamepad2' },
   { id: 'smarthome', name: 'Smart Home & Appliances', icon: 'Home' },
-  { id: 'productivity', name: 'Monitors & Keyboards', icon: 'Monitor' }
+  { id: 'productivity', name: 'Monitors & Office Gear', icon: 'Monitor' }
 ];
 
 export const MOCK_PRODUCTS = [
@@ -26,28 +50,44 @@ export const MOCK_PRODUCTS = [
     id: 'lap-1',
     name: 'Apple MacBook Air M3 (13-inch, 2024)',
     category: 'laptops',
-    personas: ['students', 'developers', 'creators', 'travelers', 'business'],
-    price: 1099,
-    originalPrice: 1299,
-    refurbishedPrice: 899,
-    dealBadge: '🔥 $200 OFF (Lowest Price in 30 Days)',
+    personas: ['student', 'developer', 'creative', 'business', 'tech_enthusiast'],
+    inrPrice: 114900,
+    usdPrice: 1099,
+    originalInrPrice: 124900,
+    originalUsdPrice: 1299,
+    refurbishedInrPrice: 89900,
+    refurbishedUsdPrice: 899,
+    dealBadge: '🔥 ₹10,000 OFF / $200 OFF (Lowest Price in 30 Days)',
     priceTrend: 'dropping',
-    priceRange: '$1,000 - $1,200',
+    priceRange: '₹1,00,000 - ₹1,20,000 / $1,000 - $1,200',
     overallScore: 96,
     performanceRating: 9.5,
     buildRating: 10.0,
     valueRating: 9.4,
+    ecoScore: 9.2,
     repairabilityScore: 4.5,
     softwareSupport: '7+ Years macOS updates',
     expectedLifespan: '6 - 8 Years',
     futureProofScore: 9.5,
+    trustScore: 98,
     bestFor: 'Students, software engineers on the move, and mobile creators',
+    
+    benchmarks: {
+      ideStartupSec: 1.2,
+      fullBuildMin: 2.8,
+      dockerTabsPerf: 'Seamless 100+ Tabs + 3 Docker Containers',
+      render4kTime: '4m 12s (DaVinci Resolve 18)',
+      deltaE: '0.8 (Professional Color Accuracy)',
+      gamerFps: { valorant: 120, gtaV: 60, cyberpunk: 35 },
+      academicSpan: '4-Year Engineering Degree Covered'
+    },
+
     keyFeatures: [
       'Apple M3 chip (8-core CPU / 10-core GPU)',
       '13.6-inch Liquid Retina Display (500 nits, P3 wide color)',
       'Up to 18 hours battery life',
       'Fanless completely silent thermal design',
-      'MagSafe 3 charging & 1080p FaceTime HD webcam'
+      'MagSafe 3 charging & 1080p FaceTime HD camera'
     ],
     advantages: [
       'Unmatched performance-per-watt efficiency',
@@ -63,42 +103,61 @@ export const MOCK_PRODUCTS = [
     ],
     buildQuality: 'CNC Machined Aluminum Unibody (10/10)',
     batteryLife: '18 Hours (Real World Active Usage)',
-    warranty: '1 Year Apple Warranty + AppleCare+ available',
+    warranty: '1 Year Apple Warranty + AppleCare+ option',
     valueForMoneyScore: 9.4,
     isOverallBest: true,
     isBestValue: false,
     image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80',
+    
     accessories: [
-      { name: 'Anker 577 Thunderbolt 4 Docking Station', price: '$199', reason: 'Expands dual 4K monitors and USB-A ports' },
-      { name: 'Tomtoc 360 Protective Laptop Sleeve', price: '$29', reason: 'Military-grade drop protection for daily transit' },
-      { name: 'Logitech MX Master 3S Wireless Mouse', price: '$99', reason: 'Ergonomic precision scrolling with silent clicks' }
+      { name: 'Anker 577 Thunderbolt 4 Docking Station', inrPrice: 16999, usdPrice: 199, reason: 'Expands dual 4K monitors and USB-A ports' },
+      { name: 'Tomtoc 360 Protective Laptop Sleeve', inrPrice: 2499, usdPrice: 29, reason: 'Military-grade drop protection for daily transit' },
+      { name: 'Logitech MX Master 3S Wireless Mouse', inrPrice: 8499, usdPrice: 99, reason: 'Ergonomic precision scrolling with silent clicks' }
     ],
+
     buyingTips: [
       'Upgrade to 16GB RAM if you plan to compile code, edit 4K video, or run Docker containers.',
-      'Check Apple Official Certified Refurbished store to save up to $200 with full 1-year warranty.',
-      'Apple Student Discount knocks $100 off plus includes $150 Apple Gift Card during summer.'
+      'Check Apple Official Certified Refurbished store to save up to ₹15,000 / $200 with full 1-year warranty.',
+      'Apple Student Discount knocks ₹10,000 / $100 off plus includes Apple Gift Card during summer.'
     ]
   },
+
   {
     id: 'lap-2',
     name: 'Dell XPS 14 (2024)',
     category: 'laptops',
-    personas: ['developers', 'creators', 'business'],
-    price: 1499,
-    originalPrice: 1699,
-    refurbishedPrice: 1199,
+    personas: ['developer', 'creative', 'business', 'premium_buyer'],
+    inrPrice: 169900,
+    usdPrice: 1499,
+    originalInrPrice: 189900,
+    originalUsdPrice: 1699,
+    refurbishedInrPrice: 129900,
+    refurbishedUsdPrice: 1199,
     dealBadge: '⚡ 12% Price Cut',
     priceTrend: 'stable',
-    priceRange: '$1,400 - $1,700',
+    priceRange: '₹1,50,000 - ₹1,80,000 / $1,400 - $1,700',
     overallScore: 91,
     performanceRating: 9.4,
     buildRating: 9.6,
     valueRating: 8.5,
+    ecoScore: 8.0,
     repairabilityScore: 6.0,
     softwareSupport: '5 Years Windows 11 updates',
     expectedLifespan: '4 - 6 Years',
     futureProofScore: 9.0,
+    trustScore: 95,
     bestFor: 'Windows power users, software developers, and executive office work',
+    
+    benchmarks: {
+      ideStartupSec: 0.9,
+      fullBuildMin: 2.1,
+      dockerTabsPerf: 'Smooth 100+ Tabs + Full K8s Cluster',
+      render4kTime: '3m 45s (Premiere Pro)',
+      deltaE: '0.5 (OLED Master Color)',
+      gamerFps: { valorant: 180, gtaV: 90, cyberpunk: 55 },
+      academicSpan: '4+ Years Power Productivity'
+    },
+
     keyFeatures: [
       'Intel Core Ultra 7 155H Processor (16 cores)',
       '14.5-inch 3.2K OLED Touch Display (120Hz refresh)',
@@ -124,35 +183,54 @@ export const MOCK_PRODUCTS = [
     isOverallBest: false,
     isBestValue: false,
     image: 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=800&q=80',
+
     accessories: [
-      { name: 'Dell UltraSharp 27 4K USB-C Hub Monitor', price: '$480', reason: '90W Power Delivery and color accurate workflow' },
-      { name: 'Dell Premier Wireless ANC Headset', price: '$180', reason: 'Crystal clear Zoom & Teams call isolation' }
+      { name: 'Dell UltraSharp 27 4K USB-C Hub Monitor', inrPrice: 39999, usdPrice: 480, reason: '90W Power Delivery and color accurate workflow' },
+      { name: 'Dell Premier Wireless ANC Headset', inrPrice: 14999, usdPrice: 180, reason: 'Crystal clear Zoom & Teams call isolation' }
     ],
+
     buyingTips: [
       'Opt for the FHD+ non-touch screen version if battery endurance is your primary priority over OLED screen crispness.',
       'Look for Dell seasonal coupon codes (typically 10% off).'
     ]
   },
+
   {
     id: 'lap-3',
     name: 'ASUS Zenbook 14 OLED (UX3405)',
     category: 'laptops',
-    personas: ['students', 'creators', 'travelers'],
-    price: 899,
-    originalPrice: 1099,
-    refurbishedPrice: 699,
+    personas: ['student', 'budget_saver', 'creative', 'minimalist'],
+    inrPrice: 89990,
+    usdPrice: 899,
+    originalInrPrice: 104990,
+    originalUsdPrice: 1099,
+    refurbishedInrPrice: 69990,
+    refurbishedUsdPrice: 699,
     dealBadge: '🏆 #1 Value Champion',
     priceTrend: 'dropping',
-    priceRange: '$800 - $950',
+    priceRange: '₹80,000 - ₹95,000 / $800 - $950',
     overallScore: 94,
     performanceRating: 8.8,
     buildRating: 9.0,
     valueRating: 9.8,
+    ecoScore: 8.9,
     repairabilityScore: 7.0,
     softwareSupport: '5 Years Windows updates',
     expectedLifespan: '4 - 5 Years',
     futureProofScore: 8.8,
+    trustScore: 96,
     bestFor: 'Budget-conscious creators, students, and everyday productivity users',
+    
+    benchmarks: {
+      ideStartupSec: 1.5,
+      fullBuildMin: 3.4,
+      dockerTabsPerf: 'Handles 50 Tabs + VS Code effortlessly',
+      render4kTime: '5m 10s (CapCut 4K)',
+      deltaE: '1.1 (Solid Color Calibration)',
+      gamerFps: { valorant: 110, gtaV: 50, cyberpunk: 28 },
+      academicSpan: '4-Year College Course Ready'
+    },
+
     keyFeatures: [
       'Intel Core Ultra 5 125H / Intel Arc Graphics',
       '14.0-inch 3K 120Hz OLED NanoEdge Display',
@@ -162,7 +240,7 @@ export const MOCK_PRODUCTS = [
     ],
     advantages: [
       'Unbeatable price-to-performance ratio',
-      'Stunning 3K 120Hz OLED screen under $900',
+      'Stunning 3K 120Hz OLED screen under $900 / ₹90k',
       'Full port selection without needing dongles',
       'Lightweight yet durable military-grade chassis'
     ],
@@ -177,13 +255,15 @@ export const MOCK_PRODUCTS = [
     isOverallBest: false,
     isBestValue: true,
     image: 'https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=800&q=80',
+
     accessories: [
-      { name: 'ASUS Marshmallow Silent Optical Mouse', price: '$29', reason: 'Compact magnetic carry strap mouse' },
-      { name: 'Anker 737 Power Bank (24,000mAh 140W)', price: '$120', reason: 'Rapidly charges laptop twice on travel flights' }
+      { name: 'ASUS Marshmallow Silent Optical Mouse', inrPrice: 2299, usdPrice: 29, reason: 'Compact magnetic carry strap mouse' },
+      { name: 'Anker 737 Power Bank (24,000mAh 140W)', inrPrice: 9999, usdPrice: 120, reason: 'Rapidly charges laptop twice on travel flights' }
     ],
+
     buyingTips: [
-      'This laptop frequently goes on sale at Best Buy for $799, making it the undisputed value champion.',
-      'Great option if you want OLED colors without paying $1400+.'
+      'This laptop frequently goes on sale at Best Buy / Croma for ₹79,990 / $799, making it the undisputed value champion.',
+      'Great option if you want OLED colors without paying premium flagship prices.'
     ]
   },
 
@@ -192,22 +272,35 @@ export const MOCK_PRODUCTS = [
     id: 'phone-1',
     name: 'Samsung Galaxy S24 Ultra',
     category: 'smartphones',
-    personas: ['creators', 'business', 'gamers', 'developers'],
-    price: 1299,
-    originalPrice: 1419,
-    refurbishedPrice: 999,
+    personas: ['creative', 'business', 'gamer', 'tech_enthusiast', 'premium_buyer'],
+    inrPrice: 129999,
+    usdPrice: 1299,
+    originalInrPrice: 139999,
+    originalUsdPrice: 1419,
+    refurbishedInrPrice: 94999,
+    refurbishedUsdPrice: 999,
     dealBadge: '👑 Ultimate Smartphone',
     priceTrend: 'stable',
-    priceRange: '$1,200 - $1,400',
+    priceRange: '₹1,20,000 - ₹1,40,000 / $1,200 - $1,400',
     overallScore: 97,
     performanceRating: 9.9,
     buildRating: 9.8,
     valueRating: 9.0,
+    ecoScore: 8.4,
     repairabilityScore: 6.5,
     softwareSupport: '7 Years Android OS & Security updates',
     expectedLifespan: '5 - 7 Years',
     futureProofScore: 9.8,
+    trustScore: 99,
     bestFor: 'Power users, mobile photography enthusiasts, productivity junkies, and digital artists',
+    
+    benchmarks: {
+      render4kTime: '45s per 1-min 4K 60fps video',
+      deltaE: '0.4 (AMOLED 2600 nits Anti-Reflective)',
+      gamerFps: { genshinImpact: 60, bgmi: 90, callOfDuty: 120 },
+      academicSpan: '7 Years OS Support'
+    },
+
     keyFeatures: [
       'Snapdragon 8 Gen 3 for Galaxy processor',
       '6.8-inch Dynamic AMOLED 2X (1-120Hz, 2600 nits anti-reflective)',
@@ -234,36 +327,52 @@ export const MOCK_PRODUCTS = [
     isOverallBest: true,
     isBestValue: false,
     image: 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=800&q=80',
+
     accessories: [
-      { name: 'Spigen Tough Armor Case with Kickstand', price: '$22', reason: 'Dual-layer protection against heavy drops' },
-      { name: 'Samsung 45W Super Fast Charging Wall Charger', price: '$35', reason: 'Fills 0 to 65% in 30 minutes' },
-      { name: 'Galaxy Buds3 Pro Wireless Earbuds', price: '$229', reason: 'Seamless 24-bit audio pairing with Galaxy ecosystem' }
+      { name: 'Spigen Tough Armor Case with Kickstand', inrPrice: 1999, usdPrice: 22, reason: 'Dual-layer protection against heavy drops' },
+      { name: 'Samsung 45W Super Fast Charging Wall Charger', inrPrice: 2999, usdPrice: 35, reason: 'Fills 0 to 65% in 30 minutes' },
+      { name: 'Galaxy Buds3 Pro Wireless Earbuds', inrPrice: 19999, usdPrice: 229, reason: 'Seamless 24-bit audio pairing with Galaxy ecosystem' }
     ],
+
     buyingTips: [
-      'Samsung frequently offers trade-in bonuses up to $800 on old devices directly on Samsung.com.',
+      'Samsung frequently offers trade-in bonuses up to ₹40,000 / $800 on old devices directly on Samsung.com.',
       'The anti-reflective glass screen coating is best preserved with anti-glare screen protectors.'
     ]
   },
+
   {
     id: 'phone-2',
     name: 'Google Pixel 8a',
     category: 'smartphones',
-    personas: ['students', 'travelers', 'fitness'],
-    price: 499,
-    originalPrice: 549,
-    refurbishedPrice: 389,
-    dealBadge: '⭐ Best Camera Under $500',
+    personas: ['student', 'budget_saver', 'sustainability', 'minimalist'],
+    inrPrice: 44999,
+    usdPrice: 499,
+    originalInrPrice: 52999,
+    originalUsdPrice: 549,
+    refurbishedInrPrice: 32999,
+    refurbishedUsdPrice: 389,
+    dealBadge: '⭐ Best Camera Under $500 / ₹45k',
     priceTrend: 'dropping',
-    priceRange: '$450 - $500',
+    priceRange: '₹40,000 - ₹50,000 / $450 - $500',
     overallScore: 93,
     performanceRating: 8.4,
     buildRating: 8.7,
     valueRating: 9.7,
+    ecoScore: 9.0,
     repairabilityScore: 7.5,
     softwareSupport: '7 Years Google OS & Security updates',
     expectedLifespan: '4 - 6 Years',
     futureProofScore: 9.2,
+    trustScore: 97,
     bestFor: 'Budget-conscious users who prioritize camera photo quality, stock Android software, and AI features',
+    
+    benchmarks: {
+      render4kTime: '1m 20s per 1-min 4K 30fps video',
+      deltaE: '0.9 (Actua OLED Display)',
+      gamerFps: { genshinImpact: 45, bgmi: 60, callOfDuty: 60 },
+      academicSpan: '7 Years Guarantee'
+    },
+
     keyFeatures: [
       'Google Tensor G3 processor + Titan M2 security coprocessor',
       '6.1-inch Actua OLED Display (120Hz smooth refresh)',
@@ -272,7 +381,7 @@ export const MOCK_PRODUCTS = [
       '7 years of continuous OS & feature drop updates'
     ],
     advantages: [
-      'Best camera quality available under $500',
+      'Best camera quality available under $500 / ₹45,000',
       'Cleanest pure Google software with 7 years support guarantee',
       'IP67 water and dust resistance rating',
       'Vibrant color choices and comfortable matte back finish'
@@ -289,37 +398,51 @@ export const MOCK_PRODUCTS = [
     isOverallBest: false,
     isBestValue: true,
     image: 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=80',
+
     accessories: [
-      { name: 'Google Official Silicone Case', price: '$30', reason: 'Snug fit with soft microfiber lining' },
-      { name: 'Anker 313 30W GaN Charger', price: '$16', reason: 'Compact high-efficiency USB-C wall plug' }
+      { name: 'Google Official Silicone Case', inrPrice: 2499, usdPrice: 30, reason: 'Snug fit with soft microfiber lining' },
+      { name: 'Anker 313 30W GaN Charger', inrPrice: 1499, usdPrice: 16, reason: 'Compact high-efficiency USB-C wall plug' }
     ],
+
     buyingTips: [
       'If you love taking photos of family, pets, and outdoor scenes, this phone outperforms $800 competitors in point-and-shoot clarity.',
-      'Check for carrier promotions (AT&T/Verizon often offer this free with trade-in).'
+      'Check for carrier promotions and bank card instant discounts (typically ₹4,000 / $50 off).'
     ]
   },
 
-  // HEADPHONES & AUDIO
+  // HEADPHONES
   {
     id: 'head-1',
     name: 'Sony WH-1000XM5 Wireless Headphones',
     category: 'headphones',
-    personas: ['travelers', 'developers', 'students', 'business'],
-    price: 398,
-    originalPrice: 449,
-    refurbishedPrice: 279,
+    personas: ['student', 'developer', 'business', 'creative', 'minimalist'],
+    inrPrice: 29990,
+    usdPrice: 398,
+    originalInrPrice: 34990,
+    originalUsdPrice: 449,
+    refurbishedInrPrice: 21990,
+    refurbishedUsdPrice: 279,
     dealBadge: '✈️ #1 ANC Noise Cancelling',
     priceTrend: 'dropping',
-    priceRange: '$348 - $398',
+    priceRange: '₹26,000 - ₹30,000 / $348 - $398',
     overallScore: 95,
     performanceRating: 9.6,
     buildRating: 9.2,
     valueRating: 9.3,
+    ecoScore: 8.5,
     repairabilityScore: 5.5,
     softwareSupport: 'Sony Headphones App updates',
     expectedLifespan: '4 - 5 Years',
     futureProofScore: 9.2,
+    trustScore: 98,
     bestFor: 'Frequent travelers, remote workers, commuters seeking industry-leading Active Noise Cancellation (ANC)',
+    
+    benchmarks: {
+      ancAttenuation: '-30dB Engine Hum Isolation',
+      batteryHours: '30 Hrs (ANC ON) / 40 Hrs (ANC OFF)',
+      micClarity: '4-Beamforming Mics + AI Noise Cancellation'
+    },
+
     keyFeatures: [
       'Integrated Processor V1 & QN1 HD Noise Cancelling Processor',
       '30-mm custom driver unit with light dome',
@@ -344,120 +467,15 @@ export const MOCK_PRODUCTS = [
     isOverallBest: true,
     isBestValue: false,
     image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80',
-    accessories: [
-      { name: 'AirFly Pro Bluetooth Airplane Audio Transmitter', price: '$54', reason: 'Connect wireless XM5s to airline inflight screens' },
-      { name: 'Hard Shell Carrying Travel Storage Case', price: '$25', reason: 'Reinforced travel safety in compact form' }
-    ],
-    buyingTips: [
-      'Sony headphones regularly drop to $329 during Prime Day and Black Friday sales.',
-      'Download the Sony Headphones Connect app to customize 5-band EQ settings.'
-    ]
-  },
-  {
-    id: 'head-2',
-    name: 'Anker Soundcore Space Q45',
-    category: 'headphones',
-    personas: ['students', 'travelers'],
-    price: 149,
-    originalPrice: 179,
-    refurbishedPrice: 99,
-    dealBadge: '🔋 50-Hour Monster Battery',
-    priceTrend: 'dropping',
-    priceRange: '$120 - $150',
-    overallScore: 92,
-    performanceRating: 8.5,
-    buildRating: 8.8,
-    valueRating: 9.9,
-    repairabilityScore: 6.0,
-    softwareSupport: 'Soundcore App firmware updates',
-    expectedLifespan: '3 - 4 Years',
-    futureProofScore: 8.9,
-    bestFor: 'Budget travelers, students, and commuters looking for flagship ANC features under $150',
-    keyFeatures: [
-      'Adaptive Noise Cancellation (reduces noise by up to 98%)',
-      '50 Hours playback with ANC on (65 hours with ANC off)',
-      'LDAC Hi-Res Wireless Audio codec support',
-      'Ultra-soft memory foam earcups',
-      'Multipoint dual-device Bluetooth 5.3 connection'
-    ],
-    advantages: [
-      'Unbelievable 50-hour battery life on a single charge',
-      'Punctuated punchy bass response for modern genres',
-      'Sturdy build quality with metal reinforced hinges',
-      'Costs less than half of Sony/Bose flagships'
-    ],
-    disadvantages: [
-      'Microphone quality in noisy street environments is average',
-      'Slightly bulkier case profile'
-    ],
-    buildQuality: 'Reinforced Matte Plastic & Memory Foam (8.8/10)',
-    batteryLife: '50 Hours (ANC ON) / 65 Hours (ANC OFF)',
-    warranty: '18 Months Soundcore Manufacturer Warranty',
-    valueForMoneyScore: 9.9,
-    isOverallBest: false,
-    isBestValue: true,
-    image: 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=800&q=80',
-    accessories: [
-      { name: 'Soundcore Bluetooth USB Adapter for PC', price: '$19', reason: 'Zero latency connection for desktop PC calls' }
-    ],
-    buyingTips: [
-      'Soundcore offers an 18-month warranty—6 months longer than most premium brand competitors.',
-      'Check Amazon for instant $20-$30 off coupons on the product detail page.'
-    ]
-  },
 
-  // SMARTWATCHES
-  {
-    id: 'watch-1',
-    name: 'Apple Watch Series 9',
-    category: 'smartwatches',
-    personas: ['fitness', 'business', 'students'],
-    price: 399,
-    originalPrice: 429,
-    refurbishedPrice: 319,
-    dealBadge: '⌚ #1 Smartwatch for iOS',
-    priceTrend: 'stable',
-    priceRange: '$350 - $429',
-    overallScore: 95,
-    performanceRating: 9.6,
-    buildRating: 9.5,
-    valueRating: 9.2,
-    repairabilityScore: 3.5,
-    softwareSupport: '5 Years watchOS updates',
-    expectedLifespan: '4 - 5 Years',
-    futureProofScore: 9.2,
-    bestFor: 'iPhone owners seeking seamless fitness tracking, heart monitoring, and wrist app navigation',
-    keyFeatures: [
-      'S9 SiP dual-core processor with 4-core Neural Engine',
-      'Double Tap touchless gesture control',
-      '2000 nits edge-to-edge Retina display',
-      'ECG, Blood Oxygen, Temperature sensing, Crash Detection',
-      'On-device Siri processing for rapid offline health queries'
-    ],
-    advantages: [
-      'Flawless interaction integration with iOS ecosystem',
-      'Double Tap gesture lets you answer calls with one hand',
-      'Extremely bright screen readable under harsh sunlight',
-      'Industry benchmark accuracy for heart rate & sleep tracking'
-    ],
-    disadvantages: [
-      'Requires nightly charging (18-hour battery life)',
-      'Only compatible with Apple iPhone devices'
-    ],
-    buildQuality: '100% Recycled Aluminum or Stainless Steel (9.5/10)',
-    batteryLife: '18 Hours (Standard) / 36 Hours (Low Power Mode)',
-    warranty: '1 Year Apple Limited Warranty',
-    valueForMoneyScore: 9.2,
-    isOverallBest: true,
-    isBestValue: false,
-    image: 'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=800&q=80',
     accessories: [
-      { name: 'Spigen Rugged Armor Case with Band', price: '$19', reason: 'Shockproof bumper protection for workouts' },
-      { name: 'Belkin BoostCharge Pro 3-in-1 Fast Wireless Charger', price: '$130', reason: 'Simultaneously charges iPhone, Watch & AirPods' }
+      { name: 'AirFly Pro Bluetooth Airplane Audio Transmitter', inrPrice: 4499, usdPrice: 54, reason: 'Connect wireless XM5s to airline inflight screens' },
+      { name: 'Hard Shell Carrying Travel Storage Case', inrPrice: 1999, usdPrice: 25, reason: 'Reinforced travel safety in compact form' }
     ],
+
     buyingTips: [
-      'If battery life is your top requirement, consider Garmin or Apple Watch Ultra 2 instead.',
-      'Standard 41mm fits smaller wrists while 45mm provides larger touch targets.'
+      'Sony headphones regularly drop during Prime Day and Black Friday / Festive sales.',
+      'Download the Sony Headphones Connect app to customize 5-band EQ settings.'
     ]
   },
 
@@ -466,22 +484,33 @@ export const MOCK_PRODUCTS = [
     id: 'game-1',
     name: 'Sony PlayStation 5 Slim (Disc Edition)',
     category: 'gaming',
-    personas: ['gamers', 'creators'],
-    price: 499,
-    originalPrice: 549,
-    refurbishedPrice: 399,
+    personas: ['gamer', 'tech_enthusiast'],
+    inrPrice: 54990,
+    usdPrice: 499,
+    originalInrPrice: 59990,
+    originalUsdPrice: 549,
+    refurbishedInrPrice: 41990,
+    refurbishedUsdPrice: 399,
     dealBadge: '🎮 4K 120Hz Gaming Powerhouse',
     priceTrend: 'stable',
-    priceRange: '$450 - $500',
+    priceRange: '₹48,000 - ₹55,000 / $450 - $500',
     overallScore: 96,
     performanceRating: 9.7,
     buildRating: 9.4,
     valueRating: 9.5,
+    ecoScore: 8.1,
     repairabilityScore: 7.0,
     softwareSupport: 'System software & PSN Network support',
     expectedLifespan: '6 - 8 Years',
     futureProofScore: 9.6,
+    trustScore: 99,
     bestFor: 'Gamers wanting 4K 120Hz console gaming, cinematic exclusive narrative titles, and immersive haptics',
+    
+    benchmarks: {
+      gamerFps: { spiderMan2: 60, godOfWarRagnarok: 120, callOfDutyWarzone: 120 },
+      loadTimeSec: '2.4s (Custom PCIe 4.0 SSD)'
+    },
+
     keyFeatures: [
       'Custom AMD Zen 2 CPU + RDNA 2 GPU (10.28 TFLOPS)',
       '1TB Ultra-Fast Custom PCIe 4.0 NVMe SSD',
@@ -496,7 +525,7 @@ export const MOCK_PRODUCTS = [
       '30% smaller volume footprint than original PS5'
     ],
     disadvantages: [
-      'Vertical stand sold separately for $30',
+      'Vertical stand sold separately for $30 / ₹2,990',
       '1TB SSD fills up fast with modern 100GB+ AAA games'
     ],
     buildQuality: 'Matte & Glossy High-Durability Polycarbonate (9.4/10)',
@@ -506,11 +535,13 @@ export const MOCK_PRODUCTS = [
     isOverallBest: true,
     isBestValue: true,
     image: 'https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=800&q=80',
+
     accessories: [
-      { name: 'PlayStation DualSense Charging Station', price: '$29', reason: 'Dock and charge 2 controllers simultaneously' },
-      { name: 'WD_BLACK SN850X 2TB NVMe M.2 SSD with Heatsink', price: '$150', reason: 'Instantly triples storage capacity for games' },
-      { name: 'PULSE Elite Wireless Headset', price: '$149', reason: 'Planar magnetic audio drivers for lossless 3D sound' }
+      { name: 'PlayStation DualSense Charging Station', inrPrice: 2490, usdPrice: 29, reason: 'Dock and charge 2 controllers simultaneously' },
+      { name: 'WD_BLACK SN850X 2TB NVMe M.2 SSD with Heatsink', inrPrice: 14999, usdPrice: 150, reason: 'Instantly triples storage capacity for games' },
+      { name: 'PULSE Elite Wireless Headset', inrPrice: 12990, usdPrice: 149, reason: 'Planar magnetic audio drivers for lossless 3D sound' }
     ],
+
     buyingTips: [
       'The Disc edition gives you the flexibility to buy cheap pre-owned physical discs or borrow games from friends.',
       'Ensure your TV supports HDMI 2.1 to enable 4K 120Hz VRR gaming mode.'

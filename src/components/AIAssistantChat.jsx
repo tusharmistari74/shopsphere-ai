@@ -1,26 +1,28 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Send, Bot, User, Sparkles, AlertTriangle, ArrowRight, RefreshCw, HelpCircle, CheckCircle, Lightbulb, Target } from 'lucide-react';
+import { Send, Bot, User, Sparkles, AlertTriangle, ArrowRight, RefreshCw, HelpCircle, CheckCircle, Lightbulb, Target, UserCheck, Gamepad2, Code, Video, Leaf } from 'lucide-react';
 import { generateStructuredAssistantReply } from '../services/recommendationEngine';
 import ProductCard from './ProductCard';
 import ComparisonTable from './ComparisonTable';
 
-export default function AIAssistantChat({ onSelectDetails, activePersona }) {
+export default function AIAssistantChat({ onSelectDetails, activePersona, activeMode, currency, onOpenTools }) {
   const [messages, setMessages] = useState([
     {
       id: 'welcome',
       sender: 'assistant',
-      text: "Hello! 👋 I'm **ShopSphere AI**, your advanced AI Shopping Consultant. Tell me your purchasing goal, budget, and key usage requirements—I'll provide unbiased product recommendations, spec matrices, buying advice, and alternative options!",
+      text: "Hello! 👋 I'm **ShopSphere AI**, your personal AI Shopping Consultant built to provide zero-bias purchasing guidance. Tell me what product you're looking for, your budget, or specific requirements—I will analyze your shopping personality, simulate mode performance, and present top recommendations!",
       quickQuestions: [
-        "Best laptop for software engineering under $1200?",
-        "Noise-cancelling headphones for frequent travel under $400?",
-        "Top smartphone for mobile video creation under $1300?",
-        "Best 4K gaming console under $500?"
+        "Best laptop for CS student & AI dev under ₹1,00,000 / $1200?",
+        "Noise-cancelling headphones for frequent flight travel under ₹30,000 / $400?",
+        "Top smartphone for mobile video creation & 4K 60fps?",
+        "Best 4K 120Hz gaming console under ₹55,000 / $500?"
       ]
     }
   ]);
   const [inputValue, setInputValue] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const chatEndRef = useRef(null);
+
+  const currSymbol = currency === 'inr' ? '₹' : '$';
 
   const scrollToBottom = () => {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -34,7 +36,6 @@ export default function AIAssistantChat({ onSelectDetails, activePersona }) {
     const query = textToSend || inputValue;
     if (!query.trim()) return;
 
-    // Append user message
     const userMsg = {
       id: Date.now() + '-user',
       sender: 'user',
@@ -45,9 +46,8 @@ export default function AIAssistantChat({ onSelectDetails, activePersona }) {
     if (!textToSend) setInputValue('');
     setIsTyping(true);
 
-    // Simulate AI processing time
     setTimeout(() => {
-      const responseData = generateStructuredAssistantReply(query, 'all', activePersona);
+      const responseData = generateStructuredAssistantReply(query, 'all', activeMode !== 'standard' ? activeMode : activePersona, currency);
       
       const assistantMsg = {
         id: Date.now() + '-ai',
@@ -63,16 +63,16 @@ export default function AIAssistantChat({ onSelectDetails, activePersona }) {
   return (
     <div className="glass-panel animate-fade-in" style={{ padding: '24px', minHeight: '650px', display: 'flex', flexDirection: 'column' }}>
       
-      {/* Header Bar */}
+      {/* Chat Header Bar */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', paddingBottom: '16px', borderBottom: '1px solid var(--border-color)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <div style={{ background: 'var(--primary)', padding: '10px', borderRadius: '14px', display: 'flex', boxShadow: '0 0 15px rgba(99, 102, 241, 0.4)' }}>
             <Bot size={22} color="#ffffff" />
           </div>
           <div>
-            <h2 style={{ fontSize: '1.2rem', fontWeight: 800, margin: 0 }}>ShopSphere AI Consultant</h2>
+            <h2 style={{ fontSize: '1.2rem', fontWeight: 800, margin: 0 }}>ShopSphere AI Ecosystem</h2>
             <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', margin: 0 }}>
-              Active Profile: <strong style={{ color: 'var(--primary)' }}>{activePersona.toUpperCase()}</strong>
+              Active Mode: <strong style={{ color: 'var(--primary)' }}>{activeMode.toUpperCase()}</strong> • Currency: <strong>{currency.toUpperCase()} ({currSymbol})</strong>
             </p>
           </div>
         </div>
@@ -85,7 +85,7 @@ export default function AIAssistantChat({ onSelectDetails, activePersona }) {
         </button>
       </div>
 
-      {/* Message Feed */}
+      {/* Messages Stream */}
       <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '20px', paddingRight: '8px', marginBottom: '20px' }}>
         {messages.map(msg => (
           <div key={msg.id} style={{ display: 'flex', gap: '14px', justifyContent: msg.sender === 'user' ? 'flex-end' : 'flex-start' }}>
@@ -98,7 +98,7 @@ export default function AIAssistantChat({ onSelectDetails, activePersona }) {
 
             <div style={{ maxWidth: msg.sender === 'user' ? '75%' : '92%' }}>
               
-              {/* Text Message Bubble */}
+              {/* Text Bubble */}
               {msg.text && (
                 <div style={{
                   background: msg.sender === 'user' ? 'var(--primary)' : 'rgba(255, 255, 255, 0.05)',
@@ -113,7 +113,7 @@ export default function AIAssistantChat({ onSelectDetails, activePersona }) {
                 </div>
               )}
 
-              {/* Quick Sample Questions */}
+              {/* Sample Prompts */}
               {msg.quickQuestions && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '14px' }}>
                   <span style={{ fontSize: '0.78rem', color: 'var(--text-dim)', fontWeight: 700, textTransform: 'uppercase' }}>
@@ -134,36 +134,64 @@ export default function AIAssistantChat({ onSelectDetails, activePersona }) {
                 </div>
               )}
 
-              {/* Structured Recommendation Output matching 11-section format */}
+              {/* Master Response Data */}
               {msg.data && msg.data.type === 'recommendation' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginTop: '10px' }}>
                   
-                  {/* SECTION 1: Understanding Your Needs */}
-                  <div style={{ background: 'rgba(99, 102, 241, 0.08)', padding: '14px 18px', borderRadius: '14px', borderLeft: '4px solid var(--primary)', fontSize: '0.88rem' }}>
-                    <strong style={{ color: '#a5b4fc', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
-                      <Target size={16} /> # Understanding Your Needs
-                    </strong>
-                    <div style={{ color: 'var(--text-main)' }}>{msg.data.understandingNeeds}</div>
-                  </div>
-
-                  {/* SECTION 2: Questions (if required) */}
-                  {msg.data.questionsRequired && (
-                    <div style={{ background: 'rgba(245, 158, 11, 0.08)', border: '1px solid rgba(245, 158, 11, 0.2)', padding: '14px 18px', borderRadius: '14px', fontSize: '0.85rem' }}>
-                      <strong style={{ color: '#fbbf24', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
-                        <HelpCircle size={16} /> # Follow-Up Clarifications (To refine result):
-                      </strong>
-                      <ul style={{ paddingLeft: '18px', margin: 0, color: 'var(--text-main)' }}>
-                        {msg.data.questionsRequired.map((q, i) => (
-                          <li key={i}>{q}</li>
-                        ))}
-                      </ul>
+                  {/* SHOPPING PERSONALITY ANALYSIS BOX */}
+                  {msg.data.personality && (
+                    <div style={{ background: 'linear-gradient(135deg, rgba(236, 72, 153, 0.12), rgba(99, 102, 241, 0.12))', border: '1px solid rgba(236, 72, 153, 0.3)', padding: '16px 20px', borderRadius: '16px', fontSize: '0.86rem' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+                        <strong style={{ color: '#ec4899', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                          <UserCheck size={16} /> 🎭 SHOPPING PERSONALITY ANALYSIS
+                        </strong>
+                        <span className="badge badge-emerald" style={{ fontSize: '0.65rem' }}>Confidence: {msg.data.personality.confidence}%</span>
+                      </div>
+                      <div style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--text-main)', marginBottom: '4px' }}>
+                        Primary Type: <span className="gradient-text">{msg.data.personality.primaryType}</span> (Secondary: {msg.data.personality.secondaryType})
+                      </div>
+                      <div style={{ color: 'var(--text-muted)', marginBottom: '4px' }}>
+                        <strong>Style:</strong> {msg.data.personality.style}
+                      </div>
+                      <div style={{ color: '#34d399' }}>
+                        <strong>Advisory Approach:</strong> {msg.data.personality.approach}
+                      </div>
                     </div>
                   )}
 
-                  {/* SECTION 3: Recommended Products */}
+                  {/* SPECIALIZED MODE SIMULATION BLOCK */}
+                  {msg.data.modeAnalysis && (
+                    <div style={{ background: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(16, 185, 129, 0.25)', padding: '16px 20px', borderRadius: '16px', fontSize: '0.86rem' }}>
+                      <h4 style={{ color: '#34d399', fontSize: '0.9rem', margin: '0 0 8px 0', textTransform: 'uppercase' }}>
+                        ⚡ {msg.data.mode.toUpperCase()} PERFORMANCE BENCHMARKS
+                      </h4>
+                      {msg.data.mode === 'gamer' && msg.data.modeAnalysis.gameFps && (
+                        <div>
+                          <div>🎮 Valorant FPS: <strong>{msg.data.modeAnalysis.gameFps.valorant} FPS</strong></div>
+                          <div>🏎️ GTA V FPS: <strong>{msg.data.modeAnalysis.gameFps.gtaV} FPS</strong></div>
+                          <div>🤖 Cyberpunk 2077: <strong>{msg.data.modeAnalysis.gameFps.cyberpunk} FPS</strong></div>
+                        </div>
+                      )}
+                      {msg.data.mode === 'developer' && (
+                        <div>
+                          <div>⚡ IDE Startup: <strong>{msg.data.modeAnalysis.ideStartupSec}s</strong></div>
+                          <div>🔨 Full Code Build: <strong>{msg.data.modeAnalysis.fullBuildMin} mins</strong></div>
+                          <div>🐳 Containers & Multitasking: <strong>{msg.data.modeAnalysis.dockerTabs}</strong></div>
+                        </div>
+                      )}
+                      {msg.data.mode === 'creator' && (
+                        <div>
+                          <div>🎥 4K Render Time: <strong>{msg.data.modeAnalysis.render4kTime}</strong></div>
+                          <div>🎨 Color Accuracy Delta E: <strong>{msg.data.modeAnalysis.deltaE}</strong></div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* 🏆 TOP RECOMMENDATION */}
                   <div>
                     <h3 style={{ fontSize: '1.05rem', fontWeight: 800, marginBottom: '12px', color: '#34d399' }}>
-                      🏆 # Recommended Products
+                      🏆 🏆 TOP RECOMMENDATION
                     </h3>
                     <ProductCard product={msg.data.primaryProduct} onSelectDetails={onSelectDetails} isHighlighted={true} />
                   </div>
@@ -172,26 +200,26 @@ export default function AIAssistantChat({ onSelectDetails, activePersona }) {
                   {msg.data.secondaryProduct && (
                     <div>
                       <h4 style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '10px', textTransform: 'uppercase' }}>
-                        # Best Value Alternative
+                        🔥 Best Value Alternative Option
                       </h4>
                       <ProductCard product={msg.data.secondaryProduct} onSelectDetails={onSelectDetails} />
                     </div>
                   )}
 
-                  {/* SECTION 4 & 5: Product & Feature Comparison Table */}
+                  {/* 📊 COMPARISON TABLE */}
                   {msg.data.allMatches && msg.data.allMatches.length > 1 && (
                     <div>
                       <h3 style={{ fontSize: '1.05rem', fontWeight: 800, marginBottom: '12px', color: 'var(--primary)' }}>
-                        📊 # Product & Feature Comparison
+                        📊 📊 COMPARISON MATRIX
                       </h3>
                       <ComparisonTable products={msg.data.allMatches} onSelectProduct={onSelectDetails} />
                     </div>
                   )}
 
-                  {/* SECTION 7: Buying Tips */}
+                  {/* 💡 BUYING TIPS */}
                   <div style={{ background: 'rgba(255, 255, 255, 0.03)', border: '1px solid var(--border-color)', padding: '16px 20px', borderRadius: '16px' }}>
                     <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#fbbf24', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      <Lightbulb size={16} /> # Buying Tips & Pitfalls to Avoid
+                      <Lightbulb size={16} /> 💡 Buying Advice & Discount Timing
                     </h4>
                     <ul style={{ paddingLeft: '18px', margin: 0, fontSize: '0.86rem', color: 'var(--text-main)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
                       {msg.data.buyingTips.map((tip, i) => (
@@ -200,19 +228,14 @@ export default function AIAssistantChat({ onSelectDetails, activePersona }) {
                     </ul>
                   </div>
 
-                  {/* SECTION 9: Final Recommendation */}
+                  {/* 🌟 FINAL RECOMMENDATION */}
                   <div style={{ background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(99, 102, 241, 0.12))', border: '1px solid rgba(16, 185, 129, 0.3)', padding: '16px 20px', borderRadius: '16px' }}>
                     <h4 style={{ fontSize: '0.95rem', fontWeight: 800, color: '#34d399', marginBottom: '6px' }}>
-                      🌟 # Final Recommendation
+                      🌟 🌟 FINAL RECOMMENDATION VERDICT
                     </h4>
                     <p style={{ fontSize: '0.88rem', color: 'var(--text-main)', margin: 0, lineHeight: 1.5 }}>
                       {msg.data.finalRecommendation}
                     </p>
-                  </div>
-
-                  {/* SECTION 10 & 11: Conclusion */}
-                  <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', fontStyle: 'italic', padding: '0 4px' }}>
-                    {msg.data.conclusion}
                   </div>
 
                 </div>
@@ -251,13 +274,13 @@ export default function AIAssistantChat({ onSelectDetails, activePersona }) {
             <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Bot size={16} color="#ffffff" />
             </div>
-            <span>ShopSphere AI is evaluating specifications & calculating lifespan score...</span>
+            <span>ShopSphere AI is analyzing shopping personality & mode benchmarks...</span>
           </div>
         )}
         <div ref={chatEndRef} />
       </div>
 
-      {/* Input Bar */}
+      {/* Input Form */}
       <form 
         onSubmit={(e) => { e.preventDefault(); handleSend(); }}
         style={{
@@ -273,7 +296,7 @@ export default function AIAssistantChat({ onSelectDetails, activePersona }) {
           type="text"
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
-          placeholder="Consult ShopSphere AI (e.g., 'I need a laptop for CS engineering under $1200')..."
+          placeholder={`Ask ShopSphere AI in ${activeMode.toUpperCase()} mode (e.g. 'I need a laptop for computer engineering under ${currSymbol}${currency === 'inr' ? '60,000' : '800'}')...`}
           style={{
             flex: 1,
             background: 'transparent',

@@ -1,8 +1,13 @@
 import React from 'react';
-import { Star, CheckCircle, XCircle, ShieldCheck, Zap, Battery, Sparkles, ShoppingBag, Lightbulb, Plus, Check, TrendingDown, Clock, Wrench, RefreshCw } from 'lucide-react';
+import { Star, CheckCircle, XCircle, ShieldCheck, Zap, Battery, Sparkles, ShoppingBag, Lightbulb, Plus, Check, TrendingDown, Clock, Wrench } from 'lucide-react';
 
-export default function ProductCard({ product, onSelectDetails, isHighlighted = false, isPinned = false, onTogglePin }) {
+export default function ProductCard({ product, onSelectDetails, isHighlighted = false, isPinned = false, onTogglePin, currency = 'inr' }) {
   if (!product) return null;
+
+  const currSymbol = currency === 'inr' ? '₹' : '$';
+  const displayPrice = currency === 'inr' ? (product.inrPrice || product.price * 80) : (product.usdPrice || product.price);
+  const displayOrigPrice = currency === 'inr' ? (product.originalInrPrice || (product.originalPrice ? product.originalPrice * 80 : null)) : product.originalPrice;
+  const displayRefurbPrice = currency === 'inr' ? product.refurbishedInrPrice : product.refurbishedUsdPrice;
 
   return (
     <div 
@@ -92,16 +97,16 @@ export default function ProductCard({ product, onSelectDetails, isHighlighted = 
           
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginBottom: '6px', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '1.45rem', fontWeight: 900, color: 'var(--primary)', letterSpacing: '-0.02em' }}>
-              ${product.price}
+              {currSymbol}{typeof displayPrice === 'number' ? displayPrice.toLocaleString() : displayPrice}
             </span>
-            {product.originalPrice && (
+            {displayOrigPrice && (
               <span style={{ fontSize: '0.88rem', color: 'var(--text-dim)', textDecoration: 'line-through' }}>
-                ${product.originalPrice}
+                {currSymbol}{typeof displayOrigPrice === 'number' ? displayOrigPrice.toLocaleString() : displayOrigPrice}
               </span>
             )}
-            {product.refurbishedPrice && (
+            {displayRefurbPrice && (
               <span style={{ fontSize: '0.76rem', color: '#38bdf8', fontWeight: 700, background: 'rgba(6, 182, 212, 0.12)', padding: '2px 6px', borderRadius: '6px' }}>
-                Refurbished: ${product.refurbishedPrice}
+                Refurbished: {currSymbol}{typeof displayRefurbPrice === 'number' ? displayRefurbPrice.toLocaleString() : displayRefurbPrice}
               </span>
             )}
           </div>
@@ -111,7 +116,7 @@ export default function ProductCard({ product, onSelectDetails, isHighlighted = 
           </p>
         </div>
 
-        {/* Glowing Score Badge out of 100 */}
+        {/* Glowing Score Badge */}
         <div style={{
           background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(16, 185, 129, 0.2))',
           border: '1px solid var(--border-highlight)',
@@ -130,7 +135,7 @@ export default function ProductCard({ product, onSelectDetails, isHighlighted = 
 
       </div>
 
-      {/* Smart Metrics Bar (Lifespan, Software Support, Repairability) */}
+      {/* Metrics Bar */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', marginBottom: '20px', fontSize: '0.78rem', background: 'rgba(0,0,0,0.25)', padding: '10px 14px', borderRadius: '14px', border: '1px solid var(--border-color)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--text-muted)' }}>
           <Clock size={14} color="#a5b4fc" />
@@ -171,7 +176,7 @@ export default function ProductCard({ product, onSelectDetails, isHighlighted = 
         </div>
       </div>
 
-      {/* ShopSphere AI Recommendation Rationale */}
+      {/* Assessment */}
       <div style={{
         background: 'rgba(99, 102, 241, 0.1)',
         borderLeft: '4px solid var(--primary)',
@@ -182,10 +187,10 @@ export default function ProductCard({ product, onSelectDetails, isHighlighted = 
         lineHeight: '1.4'
       }}>
         <strong style={{ color: '#a5b4fc', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
-          <Lightbulb size={14} /> ShopSphere AI Assessment:
+          <Lightbulb size={14} /> ShopSphere Assessment:
         </strong>
         <span style={{ color: 'var(--text-main)' }}>
-          Highest score in its segment due to {product.keyFeatures[0]} and {product.warranty}.
+          Top overall choice with high repairability index ({product.repairabilityScore}/10) and long software support ({product.softwareSupport}).
         </span>
       </div>
 

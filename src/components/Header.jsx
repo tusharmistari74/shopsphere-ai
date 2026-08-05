@@ -1,8 +1,20 @@
 import React from 'react';
-import { ShoppingBag, Bot, Sliders, BarChart3, Sun, Moon, Sparkles, ShieldCheck, User } from 'lucide-react';
+import { ShoppingBag, Bot, Sliders, BarChart3, Sun, Moon, Sparkles, ShieldCheck, User, DollarSign, Wrench } from 'lucide-react';
 import { USER_PERSONAS } from '../data/mockProducts';
 
-export default function Header({ activeTab, setActiveTab, theme, toggleTheme, activePersona, setActivePersona, pinnedCount = 0 }) {
+export default function Header({ 
+  activeTab, 
+  setActiveTab, 
+  theme, 
+  toggleTheme, 
+  activePersona, 
+  setActivePersona, 
+  currency, 
+  setCurrency,
+  onOpenPersonalityQuiz,
+  onOpenAdvancedTools,
+  pinnedCount = 0 
+}) {
   const tabs = [
     { id: 'chat', label: 'ShopSphere AI Consultant', icon: Bot },
     { id: 'wizard', label: 'Product Finder Wizard', icon: Sliders },
@@ -33,11 +45,11 @@ export default function Header({ activeTab, setActiveTab, theme, toggleTheme, ac
                 ShopSphere <span className="gradient-text">AI</span>
               </h1>
               <span className="badge badge-emerald" style={{ fontSize: '0.68rem', padding: '2px 8px' }}>
-                <ShieldCheck size={12} /> AI Consultant v3.0
+                <ShieldCheck size={12} /> Ultimate Ecosystem
               </span>
             </div>
             <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', margin: 0 }}>
-              Personalized Purchasing Intelligence & Unbiased Guidance
+              Zero-Bias Purchasing Guidance & Intelligence Tools
             </p>
           </div>
         </div>
@@ -87,41 +99,63 @@ export default function Header({ activeTab, setActiveTab, theme, toggleTheme, ac
           })}
         </nav>
 
-        {/* Persona Profile & Theme Switcher */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        {/* Currency Switcher & Quick Tools Trigger */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           
-          {/* Persona Selector */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'rgba(0,0,0,0.2)', padding: '4px 10px', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
-            <User size={14} color="var(--primary)" />
-            <select
-              value={activePersona}
-              onChange={(e) => setActivePersona(e.target.value)}
+          {/* Currency Toggle */}
+          <div style={{ display: 'flex', background: 'rgba(0,0,0,0.25)', padding: '3px', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
+            <button
+              onClick={() => setCurrency('inr')}
               style={{
-                background: 'transparent',
+                padding: '4px 10px',
+                borderRadius: '8px',
+                fontSize: '0.78rem',
+                fontWeight: 800,
                 border: 'none',
-                color: 'var(--text-main)',
-                fontSize: '0.82rem',
-                fontWeight: 600,
-                outline: 'none',
-                cursor: 'pointer'
+                cursor: 'pointer',
+                background: currency === 'inr' ? 'var(--primary)' : 'transparent',
+                color: currency === 'inr' ? '#ffffff' : 'var(--text-muted)'
               }}
             >
-              {USER_PERSONAS.map(p => (
-                <option key={p.id} value={p.id} style={{ background: 'var(--bg-card)', color: 'var(--text-main)' }}>
-                  {p.name}
-                </option>
-              ))}
-            </select>
+              ₹ INR
+            </button>
+            <button
+              onClick={() => setCurrency('usd')}
+              style={{
+                padding: '4px 10px',
+                borderRadius: '8px',
+                fontSize: '0.78rem',
+                fontWeight: 800,
+                border: 'none',
+                cursor: 'pointer',
+                background: currency === 'usd' ? 'var(--primary)' : 'transparent',
+                color: currency === 'usd' ? '#ffffff' : 'var(--text-muted)'
+              }}
+            >
+              $ USD
+            </button>
           </div>
 
+          {/* Intelligence Tools Trigger */}
+          <button
+            onClick={onOpenAdvancedTools}
+            className="btn-secondary"
+            style={{ padding: '8px 12px', fontSize: '0.8rem', borderRadius: '12px' }}
+            title="Open Advanced Intelligence Tools"
+          >
+            <Wrench size={14} color="#fbbf24" /> Tools
+          </button>
+
+          {/* Theme Switcher */}
           <button
             onClick={toggleTheme}
             className="btn-secondary"
             title="Toggle Light/Dark Theme"
-            style={{ padding: '10px 14px', borderRadius: '14px' }}
+            style={{ padding: '8px 12px', borderRadius: '12px' }}
           >
-            {theme === 'dark' ? <Sun size={18} color="#fbbf24" /> : <Moon size={18} color="#6366f1" />}
+            {theme === 'dark' ? <Sun size={16} color="#fbbf24" /> : <Moon size={16} color="#6366f1" />}
           </button>
+
         </div>
 
       </div>

@@ -1,20 +1,29 @@
 import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
+import SpecializedModesBar from './components/SpecializedModesBar';
 import AIAssistantChat from './components/AIAssistantChat';
 import ProductFinderWizard from './components/ProductFinderWizard';
 import ComparisonTable from './components/ComparisonTable';
 import ProductCard from './components/ProductCard';
 import BuyingAdviceModal from './components/BuyingAdviceModal';
 import CompareShelfDrawer from './components/CompareShelfDrawer';
-import { MOCK_PRODUCTS, PRODUCT_CATEGORIES, USER_PERSONAS } from './data/mockProducts';
+import PersonalityAnalyzerModal from './components/PersonalityAnalyzerModal';
+import AdvancedToolsDrawer from './components/AdvancedToolsDrawer';
+import { MOCK_PRODUCTS, PRODUCT_CATEGORIES } from './data/mockProducts';
 import { Search, ShieldCheck } from 'lucide-react';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('chat');
   const [theme, setTheme] = useState('dark');
   const [activePersona, setActivePersona] = useState('all');
+  const [activeMode, setActiveMode] = useState('standard');
+  const [currency, setCurrency] = useState('inr'); // 'inr' or 'usd'
   const [selectedProductDetails, setSelectedProductDetails] = useState(null);
   
+  // Modals & Drawers
+  const [isPersonalityQuizOpen, setIsPersonalityQuizOpen] = useState(false);
+  const [isAdvancedToolsOpen, setIsAdvancedToolsOpen] = useState(false);
+
   // Pinned products for compare shelf
   const [pinnedProducts, setPinnedProducts] = useState([]);
 
@@ -75,17 +84,31 @@ export default function App() {
         toggleTheme={toggleTheme} 
         activePersona={activePersona}
         setActivePersona={setActivePersona}
+        currency={currency}
+        setCurrency={setCurrency}
+        onOpenPersonalityQuiz={() => setIsPersonalityQuizOpen(true)}
+        onOpenAdvancedTools={() => setIsAdvancedToolsOpen(true)}
         pinnedCount={pinnedProducts.length}
       />
 
       {/* Main Container */}
       <main className="container" style={{ flex: 1, paddingBottom: '100px' }}>
         
+        {/* Specialized Shopping Modes Selector Bar */}
+        <SpecializedModesBar 
+          activeMode={activeMode}
+          setActiveMode={setActiveMode}
+          onOpenPersonalityQuiz={() => setIsPersonalityQuizOpen(true)}
+        />
+
         {/* TAB 1: ShopSphere AI Consultant */}
         {activeTab === 'chat' && (
           <AIAssistantChat 
             onSelectDetails={(prod) => setSelectedProductDetails(prod)} 
             activePersona={activePersona}
+            activeMode={activeMode}
+            currency={currency}
+            onOpenTools={() => setIsAdvancedToolsOpen(true)}
           />
         )}
 
@@ -103,6 +126,7 @@ export default function App() {
             onSelectProduct={(prod) => setSelectedProductDetails(prod)} 
             pinnedIds={pinnedProducts.map(p => p.id)}
             onTogglePin={handleTogglePin}
+            currency={currency}
           />
         )}
 
@@ -175,6 +199,7 @@ export default function App() {
                   onSelectDetails={(prod) => setSelectedProductDetails(prod)} 
                   isPinned={pinnedProducts.some(p => p.id === product.id)}
                   onTogglePin={handleTogglePin}
+                  currency={currency}
                 />
               ))}
             </div>
@@ -192,6 +217,22 @@ export default function App() {
         onOpenCompareMatrix={() => setActiveTab('compare')}
       />
 
+      {/* Personality Analyzer Modal */}
+      {isPersonalityQuizOpen && (
+        <PersonalityAnalyzerModal 
+          onClose={() => setIsPersonalityQuizOpen(false)}
+          onSelectPersonality={(pId) => setActivePersona(pId)}
+        />
+      )}
+
+      {/* Advanced Intelligence Tools Drawer */}
+      <AdvancedToolsDrawer 
+        isOpen={isAdvancedToolsOpen}
+        onClose={() => setIsAdvancedToolsOpen(false)}
+        selectedProduct={selectedProductDetails}
+        currency={currency}
+      />
+
       {/* Buying Advice Modal popup */}
       {selectedProductDetails && (
         <BuyingAdviceModal 
@@ -205,10 +246,10 @@ export default function App() {
         <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <ShieldCheck size={16} color="#34d399" />
-            <span><strong>ShopSphere AI Consultant:</strong> Unbiased data-driven guidance, zero sponsored bias.</span>
+            <span><strong>ShopSphere AI Ecosystem:</strong> Zero-bias purchasing intelligence developed by Google AI Studio guidelines.</span>
           </div>
           <div>
-            ShopSphere AI Platform v3.0
+            ShopSphere AI Platform v4.0 Ultimate
           </div>
         </div>
       </footer>
